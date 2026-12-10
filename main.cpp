@@ -3,7 +3,7 @@
 #include <fstream>
 #include <filesystem>
 #include <sodium.h>
-#include <unordered_map.h>
+#include <unordered_map>
 
 int init(int argc, char *argv[]);
 void add(int argc, char *argv[]);
@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-void init(int argc, char *argv[]) {
+int init(int argc, char *argv[]) {
     if (filesystem::exists(".gitclone")) {
         cerr << "Repository already initialised" << endl;
         return 1;
