@@ -5,9 +5,9 @@
 #include <sodium.h>
 #include <unordered_map>
 
-int init(int argc, char *argv[]);
-void add(int argc, char *argv[]);
-void commit(int argc, char *argv[]);
+int init();
+void add();
+void commit();
 
 void printHelp();
 void printHelpOffer();
@@ -27,15 +27,15 @@ int main(int argc, char *argv[]) {
     }
     
     else if (command == "init") {
-        return init(argc, argv);
+        return init();
     }
     
     else if (command == "add") {
-        add(argc, argv);
+        add();
     }
     
     else if (command == "commit") {
-        commit(argc, argv);
+        commit();
     }
         
     else {
@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-int init(int argc, char *argv[]) {
+int init() {
     if (filesystem::exists(".gitclone")) {
         cerr << "Repository already initialised" << endl;
         return 1;
@@ -58,7 +58,7 @@ int init(int argc, char *argv[]) {
     return 0;
 }
 
-void add(int argc, char *argv[]) {
+void add() {
     const string normal_mode = "100644 ";
     ifstream index_read(".gitclone/index");
     unordered_map<string, string> path_to_line;
@@ -81,7 +81,7 @@ void add(int argc, char *argv[]) {
     }
 }
 
-void commit(int argc, char *argv[]) {
+void commit() {
     
 }
 
