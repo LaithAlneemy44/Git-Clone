@@ -1,6 +1,6 @@
 #include <iostream>
 #include "output.h"
-// #include <string>
+#include <string>
 // #include <fstream>
 // #include <filesystem>
 // #include <sodium.h>
@@ -18,10 +18,10 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    // const string command = argv[1];
-    // if (command == "-h") {
-    //     printHelp();
-    // }
+    const string command = argv[1];
+    if (command == "-h") {
+        printHelp(cout);
+    }
     
     // else if (command == "init") {
     //     return init();
@@ -35,10 +35,10 @@ int main(int argc, char *argv[]) {
     //     commit();
     // }
         
-    // else {
-    //     printInvalidCommand();
-    //     return 1;
-    // }
+    else {
+        printInvalidCommand(cerr, command);
+        return 1;
+    }
     
     return 0;
 }

@@ -1,10 +1,11 @@
 #pragma once
 #include <iostream>
+#include <string>
 
 using namespace std;
 
-// void printHelp();
+void printHelp(ostream& out);
 void printHelpOffer(ostream& out);
-// void printInvalidCommand();
+void printInvalidCommand(ostream& out, const string& command);
 void printEmptyCommand(ostream& out);
 

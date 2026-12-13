@@ -5,6 +5,7 @@
 #include <array>
 #include <utility>
 #include <sys/wait.h>
+#include "output.h"
 
 using namespace std;
 using RunResult = pair<int, string>;
@@ -33,7 +34,27 @@ RunResult run(const string& command) {
 const string lit = LIT_PATH;
 
 TEST(Run, EmptyCommand) {
+    ostringstream expected;
+    printEmptyCommand(expected);
     const auto[exit_code, output] = run(lit + " 2>&1 1>/dev/null");
     EXPECT_EQ(exit_code, 1);
-    EXPECT_EQ(output, "No command given\nUse command: lit -h\n");
+    EXPECT_EQ(output, expected.str());
+}
+
+TEST(Run, InvalidCommand) {
+    const string& command = "comit";
+    ostringstream expected;
+    printInvalidCommand(expected, command);
+    const auto[exit_code, output] = run(lit + " " + command + " 2>&1 1>/dev/null");
+    EXPECT_EQ(exit_code, 1);
+    EXPECT_EQ(output, expected.str());
+}
+
+TEST(Run, HelpCommand) {
+    const string& command = "-h";
+    ostringstream expected;
+    printHelp(expected);
+    const auto[exit_code, output] = run(lit + " " + command + " 2>/dev/null");
+    EXPECT_EQ(exit_code, 0);
+    EXPECT_EQ(output, expected.str());
 }
