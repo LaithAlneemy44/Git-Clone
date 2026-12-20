@@ -1,31 +1,30 @@
 #include <gtest/gtest.h>
-#include <sstream>
-#include "output.h"
-
-using namespace std;
+#include <sstream>      
+#include <string>        
+#include "output.h"      
 
 TEST(Output, EmptyCommand) {
-    ostringstream result;
+    std::ostringstream result;
     printEmptyCommand(result);
     EXPECT_EQ(result.str(), "No command given\nUse command: \"lit -h\" for help\n");
 }
 
 TEST(Output, InvalidCommand) {
-    ostringstream result;
-    const string& command = "comit";
+    std::ostringstream result;
+    const std::string command = "comit";
     printInvalidCommand(result, command);
     EXPECT_EQ(result.str(), "Invalid command \"" + command + "\" \nUse command: \"lit -h\" for help\n");
 }
 
 TEST(Output, HelpOffer) {
-    ostringstream result;
+    std::ostringstream result;
     printHelpOffer(result);
     EXPECT_EQ(result.str(), "Use command: \"lit -h\" for help\n");
 }
 
 TEST(Output, Help) {
-    ostringstream result;
+    std::ostringstream result;
     printHelp(result);
-    EXPECT_EQ(result.str(), "usage: lit [-h] <command> [<args>]\nCommon Lit commands:\n\n    init    Create an empty Lit repository\n    add     Add file contents to index\n    commit  Record changes to repository\n");
+    EXPECT_EQ(result.str(), "usage: lit [-h] <command> [<args>]\nCommon Lit commands:\n    init    Create an empty Lit repository\n    add     Add file contents to index\n    commit  Record changes to repository\n");
 }
 

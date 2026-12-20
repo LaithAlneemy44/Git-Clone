@@ -1,11 +1,9 @@
 #pragma once
-#include <iostream>
+#include <iosfwd>
 #include <string>
 
-using namespace std;
-
-void printHelp(ostream& out);
-void printHelpOffer(ostream& out);
-void printInvalidCommand(ostream& out, const string& command);
-void printEmptyCommand(ostream& out);
+void printHelp(std::ostream& out);
+void printHelpOffer(std::ostream& out);
+void printInvalidCommand(std::ostream& out, const std::string_view& command);
+void printEmptyCommand(std::ostream& out);
 

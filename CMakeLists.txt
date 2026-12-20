@@ -5,7 +5,7 @@ project(GitClone LANGUAGES CXX)
 add_executable(lit src/main.cpp)
 add_executable(lit_tests tests/output_test.cpp tests/run_test.cpp)
 
-add_library(lit_lib src/output.cpp)
+add_library(lit_lib src/output.cpp src/commands.cpp)
 
 add_dependencies(lit_tests lit)
 
@@ -27,3 +27,7 @@ FetchContent_Declare(
 
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
+
+find_program(IWYU_PATH NAMES include-what-you-use iwyu REQUIRED)
+
+set_target_properties(lit_lib lit lit_tests PROPERTIES CXX_INCLUDE_WHAT_YOU_USE "${IWYU_PATH}")

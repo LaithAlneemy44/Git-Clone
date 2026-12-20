@@ -1,12 +1,11 @@
 #include <iostream>
 #include "output.h"
 #include <string>
-// #include <fstream>
-// #include <filesystem>
+#include <string_view>
+#include <filesystem>
+#include "commands.h"
 // #include <sodium.h>
 // #include <unordered_map>
-
-using namespace std;
 
 // int init();
 // void add();
@@ -14,18 +13,25 @@ using namespace std;
 
 int main(int argc, char *argv[]) {
     if (argc == 1) {
-        printEmptyCommand(cerr);
+        printEmptyCommand(std::cerr);
         return 1;
     }
     
-    const string command = argv[1];
+    const std::string_view command = argv[1];
     if (command == "-h") {
-        printHelp(cout);
+        printHelp(std::cout);
     }
     
-    // else if (command == "init") {
-    //     return init();
-    // }
+    else if (command == "init") {
+        std::error_code ec;
+        const std::filesystem::path root = (argc > 2) ? argv[2] : std::filesystem::current_path(ec);
+        if (ec) {
+            std::cerr << "Error finding path to execute init\nError: " << ec.message() << "\n";
+            return 1;
+        }
+
+        return init(root, std::cout, std::cerr);
+    }
     
     // else if (command == "add") {
     //     add();
@@ -36,24 +42,13 @@ int main(int argc, char *argv[]) {
     // }
         
     else {
-        printInvalidCommand(cerr, command);
+        printInvalidCommand(std::cerr, command);
         return 1;
     }
     
     return 0;
 }
 
-// int init() {
-//     if (filesystem::exists(".gitclone")) {
-//         cerr << "Repository already initialised" << endl;
-//         return 1;
-//     }
-    
-//     filesystem::create_directory(".gitclone");
-//     filesystem::create_directory(".gitclone/objects");
-//     ofstream index(".gitclone/index");
-//     return 0;
-// }
 
 // void add() {
 //     const string normal_mode = "100644 ";

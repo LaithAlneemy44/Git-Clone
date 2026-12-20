@@ -1,23 +1,24 @@
-#include <gtest/gtest.h>
-#include <cstdio>
-#include <stdexcept>
-#include <string>
-#include <array>
-#include <utility>
-#include <sys/wait.h>
+#include <gtest/gtest.h> 
+#include <stdlib.h>       
+#include <array>          
+#include <cstdio>         
+#include <iterator>       
+#include <sstream>        
+#include <stdexcept>     
+#include <string>         
+#include <utility>       
 #include "output.h"
 
-using namespace std;
-using RunResult = pair<int, string>;
+using RunResult = std::pair<int, std::string>;
 
-RunResult run(const string& command) {
+RunResult run(const std::string& command) {
     FILE* pipe = popen(command.c_str(), "r");
     if (!pipe) {
-        throw runtime_error("popen failed");
+        throw std::runtime_error("popen failed");
     }
 
-    string output;
-    array<char, 256> buffer;
+    std::string output;
+    std::array<char, 256> buffer;
     size_t n;
     while ((n = fread(buffer.data(), 1, buffer.size(), pipe)) > 0) {
         output.append(buffer.data(), n);
@@ -25,16 +26,16 @@ RunResult run(const string& command) {
 
     const int status = pclose(pipe);
     if (!WIFEXITED(status)) {
-        throw runtime_error("process did not exit normally");
+        throw std::runtime_error("process did not exit normally");
     }
 
-    return {WEXITSTATUS(status), move(output)};
+    return {WEXITSTATUS(status), std::move(output)};
 }
 
-const string lit = LIT_PATH;
+const std::string& lit = LIT_PATH;
 
 TEST(Run, EmptyCommand) {
-    ostringstream expected;
+    std::ostringstream expected;
     printEmptyCommand(expected);
     const auto[exit_code, output] = run(lit + " 2>&1 1>/dev/null");
     EXPECT_EQ(exit_code, 1);
@@ -42,8 +43,8 @@ TEST(Run, EmptyCommand) {
 }
 
 TEST(Run, InvalidCommand) {
-    const string& command = "comit";
-    ostringstream expected;
+    const std::string& command = "comit";
+    std::ostringstream expected;
     printInvalidCommand(expected, command);
     const auto[exit_code, output] = run(lit + " " + command + " 2>&1 1>/dev/null");
     EXPECT_EQ(exit_code, 1);
@@ -51,10 +52,15 @@ TEST(Run, InvalidCommand) {
 }
 
 TEST(Run, HelpCommand) {
-    const string& command = "-h";
-    ostringstream expected;
+    const std::string& command = "-h";
+    std::ostringstream expected;
     printHelp(expected);
     const auto[exit_code, output] = run(lit + " " + command + " 2>/dev/null");
     EXPECT_EQ(exit_code, 0);
     EXPECT_EQ(output, expected.str());
+}
+
+TEST(Run, InitCommand) {
+    const std::string& command = "init";
+    
 }
